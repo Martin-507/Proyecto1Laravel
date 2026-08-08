@@ -1,0 +1,535 @@
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(160deg, #eceef1 0%, #f4f4f4 100%);
+    }
+
+    .container {
+      width: 80%;
+      margin: 40px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #fff;
+      font-size: 22px;
+      margin: 0;
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+      color: #fff;
+      padding: 16px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(16, 86, 160, 0.25);
+    }
+
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .app-slogan {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    #reloj {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.2;
+    }
+
+    #relojFecha {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    #relojHora {
+      font-size: 18px;
+      font-family: Consolas, monospace;
+      font-weight: bold;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    p {
+      color: #666;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 2px solid #ddd;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      padding: 8px 16px;
+      border: 1px solid #ddd;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      background: #f4f4f4;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .tab.active {
+      background: white;
+      border-bottom: 2px solid white;
+      font-weight: bold;
+      color: #1f2937;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 6px 8px;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      background: #111827;
+      color: #fff;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f6f9fd;
+    }
+
+    tbody tr:hover {
+      background: #eaf1fa;
+    }
+
+    tr.fila-editando {
+      background-color: #fff3cd !important;
+    }
+
+    .chk-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    input, select, button {
+      padding: 6px 8px;
+      margin: 4px 4px 4px 0;
+      font-size: 14px;
+    }
+
+    .thumb {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    #btnFoto {
+      cursor: pointer;
+    }
+
+    .foto-nombre {
+      font-size: 13px;
+      color: #555;
+      margin-left: 6px;
+    }
+
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 1000;
+      cursor: pointer;
+    }
+
+    #lightboxImg {
+      max-width: 80%;
+      max-height: 80%;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    #lightboxClose {
+      color: #fff;
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    #modalArchivos {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1001;
+    }
+
+    .modal-caja {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      width: 420px;
+      max-width: 90%;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    #barraProgreso {
+      width: 100%;
+      height: 18px;
+      background: #eee;
+      border-radius: 4px;
+      margin: 8px 0;
+      overflow: hidden;
+    }
+
+    #barraProgresoFill {
+      height: 100%;
+      background: #4caf50;
+      transition: width 0.2s;
+    }
+
+    .archivo-fila {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    #listaArchivos {
+      margin: 10px 0;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .filtro-archivos {
+      display: flex;
+      gap: 6px;
+      margin: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .filtro-archivos-btn {
+      padding: 4px 10px;
+      font-size: 13px;
+    }
+
+    .filtro-archivos-btn.active,
+    .filtro-archivos-btn.activo {
+      background: #4caf50;
+      color: #fff;
+      border-color: #4caf50;
+      font-weight: bold;
+    }
+
+    .btn-eliminar-foto {
+      padding: 4px 10px;
+      margin-left: 4px;
+      font-size: 12px;
+      background: #fdecea;
+      color: #b03a34;
+      border: 1px solid #ebaca7;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-eliminar-foto:hover {
+      background: #f7d4d0;
+    }
+
+    .btn-toggle-buscar {
+      padding: 4px 12px;
+      font-size: 12px;
+      background: #eef;
+      border: 1px solid #bcd;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+
+    .btn-toggle-buscar:hover {
+      background: #dde;
+    }
+
+    .sin-foto {
+      color: #999;
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .buscar-form {
+      background: #f5f5f5;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 8px;
+      margin: 8px 0 12px;
+    }
+
+    .buscar-fila {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .buscar-label {
+      font-size: 12px;
+      color: #557;
+      font-weight: 600;
+    }
+
+    .buscar-fila input[type="search"] {
+      width: 120px;
+      padding: 4px 6px;
+      font-size: 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .buscar-fila input[type="search"]:focus {
+      outline: none;
+      border-color: #4caf50;
+    }
+
+    .busqueda-acciones {
+      margin-top: 8px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-buscar {
+      background: #4caf50;
+      color: #fff;
+      border: 1px solid #4caf50;
+    }
+
+    .btn-limpiar-buscar,
+    .btn-limpiar-buscar:hover {
+      background: #f0f0f0;
+      color: #333;
+      border: 1px solid #ccc;
+    }
+
+    .paginacion {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pag {
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .btn-pag.active {
+      background: #4caf50;
+      color: #fff;
+      border-color: #4caf50;
+      font-weight: bold;
+    }
+
+    .btn-pag:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .pag-total {
+      margin-left: 10px;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .modal-impresion {
+      width: 720px;
+      max-width: 94vw;
+      max-height: 78vh;
+      overflow: auto;
+    }
+
+    #modalImpresion {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1001;
+    }
+
+    .impresion-acciones {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    #previewImpresion {
+      font-size: 13px;
+      color: #222;
+    }
+
+    #areaImpresion {
+      display: none;
+    }
+
+    .print-encabezado {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #1f2937;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .print-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+    }
+
+    .print-encabezado h1 {
+      font-size: 18px;
+      margin: 0;
+      color: #1f2937;
+    }
+
+    .print-sub {
+      margin: 0;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .print-fecha {
+      margin-left: auto;
+      font-size: 11px;
+      color: #555;
+      text-align: right;
+    }
+
+    .print-titulo {
+      font-size: 15px;
+      margin: 10px 0 4px;
+      color: #1f2937;
+    }
+
+    .print-total,
+    .print-totalArchivos {
+      font-size: 12px;
+      color: #555;
+      margin: 0 0 8px;
+    }
+
+    .print-tabla {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .print-tabla th,
+    .print-tabla td {
+      border: 1px solid #aaa;
+      padding: 5px 6px;
+      text-align: left;
+    }
+
+    .print-tabla th {
+      background: #1f2937;
+      color: #fff;
+    }
+
+    .print-ficha {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .print-ficha-grid {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      row-gap: 6px;
+      font-size: 13px;
+    }
+
+    .print-ficha-key {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .print-ficha-foto img {
+      max-width: 200px;
+      max-height: 200px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    @media print {
+      body > .container,
+      #lightbox,
+      #modalArchivos,
+      #modalMetadatos,
+      #modalImpresion,
+      #resultado {
+        display: none !important;
+      }
+
+      #areaImpresion {
+        display: block !important;
+      }
+
+      .print-tabla th {
+        background: #1f2937 !important;
+        color: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .print-tabla tr {
+        page-break-inside: avoid;
+      }
+
+      .print-ficha,
+      .print-ficha-foto {
+        page-break-inside: avoid;
+      }
+
+      @page {
+        margin: 14mm;
+      }
+    }
